@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Persebaran Hotel di Kota Yogyakarta Tahun 2022</title>
+  <!-- Tailwind & Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray-100 font-sans">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Dashboard Persebaran Hotel di Kota Yogyakarta Tahun 2022</div>
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="https://andiniabriyanti.github.io/Webgis-HotelYogyakarta/">Lihat Peta Lengkap</a></li>
+      <li><a href="https://instagram.com/nnaadin___">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Konten Utama -->
+  <div class="container mx-auto mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Peta -->
+    <div class="bg-white p-4 shadow rounded">
+      <h2 class="text-lg font-semibold mb-4 text-[#80A1BA]">Peta Persebaran Hotel</h2>
+      <iframe src="https://andiniabriyanti.github.io/Webgis-HotelYogyakarta/" class="w-full h-80 border rounded" allowfullscreen></iframe>
+    </div>
+
+    <!-- Diagram -->
+    <div class="bg-white p-4 shadow rounded">
+      <h2 class="text-lg font-semibold mb-4 text-[#80A1BA]">Jumlah Hotel per Kecamatan</h2>
+      <canvas id="barChart" width="800" height="400"></canvas>
+    </div>
+  </div>
+
+  <!-- Tabel Data -->
+  <div class="container mx-auto mt-6 bg-white p-4 shadow rounded mb-6">
+    <h2 class="text-lg font-semibold mb-4 text-[#80A1BA]">Data Jumlah Hotel di Kota Yogyakarta</h2>
+    <div class="overflow-y-auto h-80 border rounded">
+      <table class="table-auto w-full border">
+        <thead style="background-color:#80A1BA; color:white;">
+          <tr>
+            <th class="px-4 py-2 border border-gray-300">Kecamatan</th>
+            <th class="px-4 py-2 border border-gray-300">Jumlah Hotel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="px-4 py-2 border">Mergangsan</td><td class="px-4 py-2 border">99</td></tr>
+          <tr><td class="px-4 py-2 border">Umbulharjo</td><td class="px-4 py-2 border">79</td></tr>
+          <tr><td class="px-4 py-2 border">Mantrijeron</td><td class="px-4 py-2 border">79</td></tr>
+          <tr><td class="px-4 py-2 border">Wirobrajan</td><td class="px-4 py-2 border">24</td></tr>
+          <tr><td class="px-4 py-2 border">Kotagede</td><td class="px-4 py-2 border">14</td></tr>
+          <tr><td class="px-4 py-2 border">Kraton</td><td class="px-4 py-2 border">12</td></tr>
+          <tr><td class="px-4 py-2 border">Gedongtengen</td><td class="px-4 py-2 border">151</td></tr>
+          <tr><td class="px-4 py-2 border">Gondokusuman</td><td class="px-4 py-2 border">99</td></tr>
+          <tr><td class="px-4 py-2 border">Jetis</td><td class="px-4 py-2 border">42</td></tr>
+          <tr><td class="px-4 py-2 border">Tegalrejo</td><td class="px-4 py-2 border">36</td></tr>
+          <tr><td class="px-4 py-2 border">Danurejan</td><td class="px-4 py-2 border">30</td></tr>
+          <tr><td class="px-4 py-2 border">Ngampilan</td><td class="px-4 py-2 border">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Script Diagram -->
+  <script>
+    const labels = [
+      "Mergangsan","Umbulharjo","Mantrijeron","Wirobrajan","Kotagede",
+      "Kraton","Gedongtengen","Gondokusuman","Jetis","Tegalrejo","Danurejan","Ngampilan"
+    ];
+    const dataJumlahHotel = [99,79,79,24,14,12,151,99,42,36,30,8];
+
+    const ctx = document.getElementById('barChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Jumlah Hotel',
+          data: dataJumlahHotel,
+          backgroundColor: '#80A1BA'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          title: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    function toggleMenu() {
+      document.querySelector('.menu').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
